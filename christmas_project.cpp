@@ -224,6 +224,8 @@ int main() {
     if (!music2.openFromFile("C:/Ivan/git/cpp_games/staff/Snowman_music.mp3")) return -1;
     sf::Music music3;
     if (!music3.openFromFile("C:/Ivan/git/cpp_games/staff/Jingle_Bell_Rock.mp3")) return -1;
+    sf::Music music4;
+    
 
     //ласт кристмас на дефолте
     music1.setLooping(true);
@@ -258,6 +260,7 @@ int main() {
                     music1.stop();
                     music2.stop();
                     music3.stop();
+                    music4.stop();
 
                     music1.setLooping(true);
                     music1.setVolume(10.f); 
@@ -269,6 +272,7 @@ int main() {
                     music1.stop();
                     music2.stop();
                     music3.stop();
+                    music4.stop();
 
                     music2.setLooping(true);
                     music2.setVolume(10.f); 
@@ -280,10 +284,21 @@ int main() {
                     music1.stop();
                     music2.stop();
                     music3.stop();
+                    music4.stop();
 
                     music3.setLooping(true);
                     music3.setVolume(10.f); 
                     music3.play();
+                }
+            }
+            if (const auto* key = event->getIf<sf::Event::KeyPressed>()) {
+                if (key->code == sf::Keyboard::Key::Num4) {
+                    music1.stop();
+                    music2.stop();
+                    music3.stop();
+                    music4.stop();
+
+                    
                 }
             }
         }
