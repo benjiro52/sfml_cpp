@@ -219,12 +219,11 @@ int main() {
     Snowman snowman({1360.f, 790.f});
 
     sf::Music music1;
-    if (!music1.openFromFile("C:/Ivan/git/cpp_games/staff/Last_Christmas_music.mp3")) return -1;
+    if (!music1.openFromFile("Last_Christmas_music.mp3")) return -1;
     sf::Music music2;
-    if (!music2.openFromFile("C:/Ivan/git/cpp_games/staff/Snowman_music.mp3")) return -1;
+    if (!music2.openFromFile("Snowman_music.mp3")) return -1;
     sf::Music music3;
-    if (!music3.openFromFile("C:/Ivan/git/cpp_games/staff/Jingle_Bell_Rock.mp3")) return -1;
-    sf::Music music4;
+    if (!music3.openFromFile("Christmas_playlist.mp3")) return -1;
     
 
     //ласт кристмас на дефолте
@@ -233,7 +232,7 @@ int main() {
     music1.play();
 
     sf::Texture background_texture;
-    if (!background_texture.loadFromFile("C:/Ivan/git/cpp_games/staff/background_1.jpg")) return -1;
+    if (!background_texture.loadFromFile("background_1.jpg")) return -1;
     sf::Sprite background(background_texture);
 
     sf::Clock delta_clock;
@@ -260,7 +259,6 @@ int main() {
                     music1.stop();
                     music2.stop();
                     music3.stop();
-                    music4.stop();
 
                     music1.setLooping(true);
                     music1.setVolume(10.f); 
@@ -272,7 +270,6 @@ int main() {
                     music1.stop();
                     music2.stop();
                     music3.stop();
-                    music4.stop();
 
                     music2.setLooping(true);
                     music2.setVolume(10.f); 
@@ -284,21 +281,10 @@ int main() {
                     music1.stop();
                     music2.stop();
                     music3.stop();
-                    music4.stop();
 
                     music3.setLooping(true);
                     music3.setVolume(10.f); 
                     music3.play();
-                }
-            }
-            if (const auto* key = event->getIf<sf::Event::KeyPressed>()) {
-                if (key->code == sf::Keyboard::Key::Num4) {
-                    music1.stop();
-                    music2.stop();
-                    music3.stop();
-                    music4.stop();
-
-                    
                 }
             }
         }
