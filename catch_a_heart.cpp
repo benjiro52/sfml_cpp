@@ -15,7 +15,7 @@ public:
         auto size = texture.getSize();
         float diameter = circle.getRadius() * 2.f;
 
-        sprite.setScale({diameter / size.x, diameter / size.y});
+        sprite.setScale({diameter / size.x, diameter / size.y}); // под размеры круга 
     }
 
     void draw(sf::RenderWindow& window) {
@@ -43,3 +43,4 @@ int main() {
     }
 } 
 // g++ catch_a_heart.cpp -o catch_a_heart.exe -IC:/msys64/ucrt64/include -LC:/msys64/ucrt64/lib -lsfml-graphics -lsfml-window -lsfml-system
+// i am so tired((
