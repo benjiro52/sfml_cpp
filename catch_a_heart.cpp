@@ -68,6 +68,12 @@ int main() {
             if (event->is<sf::Event::Closed>()) {
                 window.close();
             }
+            if (const auto* mouse = event->getIf<sf::Event::MouseButtonPressed>()) {
+                if (mouse->button == sf::Mouse::Button::Left) {
+                    sf::Vector2f clickPos = window.mapPixelToCoords(mouse->position);
+                    // закончить
+                }
+            }
         }
         if (current_menu == Menu::Menu) { 
             if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Enter)) {
