@@ -4,8 +4,7 @@ using namespace std;
 
 enum class Menu {
     Menu,
-    Game,
-    End
+    Game
 };
 
 class Heart {
@@ -35,6 +34,15 @@ public:
 
         hearts_game.emplace_back(sf::Vector2f{distX(gen), distY(gen)}, texture);
     }
+
+    sf::FloatRect getBounds() {
+        sf::FloatRect b = sprite.getGlobalBounds();
+        float extra = 20.f;                       // на сколько пикселей шире
+
+        b.position -= {extra, extra};             // сдвигаем угол влево и вверх
+        b.size += {extra * 2.f, extra * 2.f};     // увеличиваем ширину и высоту
+        return b;
+    }
 };
 
 int main() {
@@ -43,9 +51,12 @@ int main() {
     vector<Heart> hearts_menu;
     vector<Heart> hearts_game;
     sf::Clock spawn_clock;
+    int count = 0;
 
     sf::Texture heart_texture;
     if (!heart_texture.loadFromFile("C:\\Ivan\\git\\cpp_games\\staff\\heart.png")) return -1;
+
+    Heart::randomSpawn(hearts_game, heart_texture);
 
     hearts_menu.emplace_back(sf::Vector2f{640.f, 420.f}, heart_texture);   
     hearts_menu.emplace_back(sf::Vector2f{1224.f, 420.f}, heart_texture);  
@@ -63,18 +74,17 @@ int main() {
     task.setFillColor(sf::Color::White);
     task.setPosition({20.f, 960.f});
 
+    sf::Text pashalka(font, "You cant catch a heart? Then its not yours.", 50);
+    pashalka.setFillColor(sf::Color::White);
+    pashalka.setPosition({480.f, 503.f});
+
     while (window.isOpen()) {
         while (const optional event = window.pollEvent()) {
             if (event->is<sf::Event::Closed>()) {
                 window.close();
             }
-            if (const auto* mouse = event->getIf<sf::Event::MouseButtonPressed>()) {
-                if (mouse->button == sf::Mouse::Button::Left) {
-                    sf::Vector2f clickPos = window.mapPixelToCoords(mouse->position);
-                    // закончить
-                }
-            }
         }
+
         if (current_menu == Menu::Menu) { 
             if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Enter)) {
                 current_menu = Menu::Game;
@@ -90,12 +100,20 @@ int main() {
                 hearts_menu[i].draw(window);
             }
         } else if (current_menu == Menu::Game) {
-            if (spawn_clock.getElapsedTime().asSeconds() >= 1.f) {
-                Heart::randomSpawn(hearts_game, heart_texture);
-                spawn_clock.restart();
+            sf::Vector2f mousePos = window.mapPixelToCoords(sf::Mouse::getPosition(window));
+
+            if (!hearts_game.empty() && hearts_game[0].getBounds().contains(mousePos)) {
+                hearts_game.clear();                                 // - старое
+                Heart::randomSpawn(hearts_game, heart_texture);      // + новое
+                count++;
             }
+
             for (Heart& h : hearts_game) {
                 h.draw(window);
+            }
+
+            if (count >= 15) {
+                window.draw(pashalka);
             }
         }
         
